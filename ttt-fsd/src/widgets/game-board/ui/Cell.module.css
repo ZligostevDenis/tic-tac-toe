@@ -1,0 +1,80 @@
+.cell {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  color: inherit;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  cursor: pointer;
+  transition: background 0.18s ease, border-color 0.18s ease, transform 0.12s ease,
+    box-shadow 0.18s ease;
+}
+
+.cell:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(255, 255, 255, 0.2);
+  transform: translateY(-1px);
+}
+
+.cell:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.cell:focus-visible {
+  outline: 2px solid var(--x);
+  outline-offset: 2px;
+}
+
+.cell:disabled {
+  cursor: default;
+}
+
+.mark {
+  width: 62%;
+  height: 62%;
+  fill: none;
+  stroke-width: 4.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.x {
+  stroke: var(--x);
+  filter: drop-shadow(0 0 8px rgba(56, 232, 255, 0.55));
+}
+
+.o {
+  stroke: var(--o);
+  filter: drop-shadow(0 0 8px rgba(255, 94, 199, 0.55));
+}
+
+.x line {
+  stroke-dasharray: 30;
+  stroke-dashoffset: 30;
+  animation: draw 0.2s ease forwards;
+}
+
+.x line:nth-child(2) {
+  animation-delay: 0.09s;
+}
+
+.o circle {
+  stroke-dasharray: 70;
+  stroke-dashoffset: 70;
+  animation: draw 0.28s ease forwards;
+}
+
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.winning {
+  background: rgba(124, 255, 178, 0.14);
+  border-color: rgba(124, 255, 178, 0.6);
+  box-shadow: 0 0 24px rgba(124, 255, 178, 0.3), inset 0 0 18px rgba(124, 255, 178, 0.12);
+}
